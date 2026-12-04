@@ -118,7 +118,7 @@ function.
 sample(x=1:10, size=1)
 ```
 
-    [1] 8
+    [1] 7
 
 Let’s make a random di-nucleotide sequence
 
@@ -126,7 +126,7 @@ Let’s make a random di-nucleotide sequence
 sample(c("A", "C", "G", "T"), size=2)
 ```
 
-    [1] "A" "T"
+    [1] "C" "A"
 
 **side note**: We cannot use a size larger than the elements we have
 it’s like a bag with things, “if you take them all back you don’t put
@@ -136,7 +136,7 @@ the back”, that’s why we would need to use the replace argument:
 sample(c("A", "C", "G", "T"), size=5, replace=T)
 ```
 
-    [1] "C" "G" "T" "A" "G"
+    [1] "G" "T" "A" "T" "T"
 
 This is our working “snipet” of code that does what we want so lets make
 it a function.
@@ -152,14 +152,14 @@ generate_dna <- function(seqlength = 25) {
 generate_dna(6)
 ```
 
-    [1] "C" "T" "C" "C" "T" "G"
+    [1] "A" "G" "C" "G" "T" "C"
 
 ``` r
 x <- generate_dna(6)
 x
 ```
 
-    [1] "C" "T" "G" "A" "A" "A"
+    [1] "T" "A" "C" "A" "A" "A"
 
 ### Optional format switch (as FASTA)
 
@@ -179,7 +179,7 @@ word you need, in this case “paste”
 paste(x, collapse="")
 ```
 
-    [1] "CTGAAA"
+    [1] "TACAAA"
 
 Whole code:
 
@@ -196,7 +196,7 @@ generate_dna <- function(seqlength = 25) {
 generate_dna(6)
 ```
 
-    [1] "TTGCCC"
+    [1] "ACCATT"
 
 We want to allow the user to pick the format, for this we can use a
 TRUE/FALSE kind of input argument…
@@ -251,7 +251,7 @@ x <- generate_dna(6)
 ```
 
     >len6
-    TTAGCC
+    TCCCGG
 
 > Q. write a function called `generate_protein()` that makes random
 > peptide sequences of a user specified length in FASTA format?
@@ -283,7 +283,7 @@ x <- generate_protein()
 ```
 
     >len25
-    PGSCYQMALWCKWLVVQCQSTLAPK
+    KDDSKWRGFISKPPWHDTMQMPEDC
 
 > Q. Use our new `generate_protein()` function to make a series of
 > random protein sequences ranging from 6 to to 13 amino acids in length
@@ -300,21 +300,21 @@ x <- sapply(6:13, generate_protein)
 ```
 
     >len6
-    DHYQSA
+    ANGAFL
     >len7
-    LYSVPSM
+    CFDSSSH
     >len8
-    TFAGKSCV
+    QWTWTENE
     >len9
-    LHVEMETPG
+    KIKCTGGLQ
     >len10
-    SYPFYNIFQI
+    WVTCIYNWSC
     >len11
-    PREYMIEREGF
+    MNPEAPDMNWQ
     >len12
-    QRNQVDAEMWYV
+    VLHWYRWSCPGR
     >len13
-    VQQHRIDWKKADN
+    GYTKVWMKPDIWC
 
 > Q. Are these sequences unique in nature?. To test this we will BLASTp
 > all of them against the NR database
