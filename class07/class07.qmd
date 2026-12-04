@@ -1,0 +1,202 @@
+---
+title: "Class 07: Machine Learning 1"
+author: "Nataly A. Galvis-Barrera"
+format: pdf
+---
+
+## Background
+
+Today we'll explore some unsupervised machine learning methods that are very popular in bioinformatics, including clustering (big groups of data) and dimensionality reduction methods. 
+
+## K-means clustering
+
+The main function in "base R" for K-means is called `kmeans()`. 
+
+Before going too deep, let's make up some data to cluster where we know what the answer should be. For this, we can use the `rnom()`function
+
+```{r}
+rnorm(10)
+```
+```{r}
+hist(rnorm(10000))
+```
+> Q. Return 30 numbers centered at +3 taken from a normal distribution, and another centered at -3:
+
+```{r}
+x <- c(rnorm(30, mean=3),
+       rnorm(30, mean=-3))
+
+z <- cbind(x=x, y=rev(x))
+z
+plot(z)
+```
+
+**side note**:You have 2 required arguments, "x" and the centers (K in kmeans, trying to fin the best partition of the data, it takes the number of points you wrote in "centers" and clusters the data around that, and then it repeats).
+
+```{r}
+k <- kmeans(z,centers =2)
+
+```
+
+By saving it in k, we can use "$" to get any of the elements the function prints.
+
+> Q. How do you get at the main clustering result (i.e. the "clustering vector" a.k.a. "membership vector" or "cluster")
+
+```{r}
+k$cluster
+```
+
+>Q. Make a results figure showing our data colored by cluster membership and for bonus points add the cluster centers in a different color.
+
+- pch = colo character
+- cex= centers size
+```{r}
+#plot(z, col=c("blue", "magenta"))- with this it still recycles
+#plot(z, col=c(1,2))- this does the same, numbers are colors
+#but we want it colored by cluster:
+
+plot(z, col=k$cluster)
+points(k$centers, col="blue", pch=15, cex=2)
+
+```
+> Q. Run k-means again and cluster into 4 grps and show the results figure as above.
+
+```{r}
+m <- kmeans(z, 5)
+
+```
+```{r}
+plot(z, col=m$cluster)
+points(m$centers, col="green")
+```
+
+> Q. Run kmeans with different values of `centers` between 1 and 10
+
+
+for(RUN LOADS OF TIME) {
+  RUN MY THING FOR THIS TIME
+
+
+Here I used ans as an empty vector to storage our results
+
+```{r}
+ans <- NULL
+
+for(i in 1:10) {
+  #cat(i, "\n")
+  k <- kmeans(z, centers=i)
+  ans <- c(ans, k$tot.withinss) # this is the sum of the square distance
+}
+```
+```{r}
+ans
+```
+```{r}
+plot(ans, type="o")
+```
+**side note**: we're looking for the "scree" number, where it stabilizes. 
+
+## Hierarchial Clustering
+
+The main function for Hierarchial Clustering in base R is called `hclust()`.
+
+This function does not take our "raw" data for clustering rather you must provide it with a "distance/similarity/closeness matrix" computed from your data.
+
+```{r}
+d <- dist(z)
+hc <- hclust(d)
+hc
+```
+
+There is a scpecific plot method for hclust results:
+
+```{r}
+plot(hc)
+abline(h=8, col="red")
+```
+We can "cut" our three at a given height to yield groupings (i.e. clusters). In R we do this with the `cutree()`
+
+```{r}
+cutree(hc, h=8)
+```
+We can also run `cutree()` with `k=2` instead of a give `h=` height value.
+```{r}
+grps <- cutree(hc, k=2)
+grps
+```
+>Q. Make a results figure of our data `z`colored by our Hierarchical Clustering results:
+
+```{r}
+plot(z, col=grps)
+```
+## Principal Component Analysis (PCA)
+
+Here we play with some silly data on the unhealthy eating habits of folks from the UK.
+
+### Data import
+
+```{r}
+url <- "https://tinyurl.com/UK-foods"
+x <- read.csv(url)
+x
+```
+```{r}
+url <- "https://tinyurl.com/UK-foods"
+x <- read.csv(url, row.names = 1)
+```
+
+```{r}
+barplot(as.matrix(x), beside=F, col=rainbow(nrow(x)))
+
+```
+
+A plot that is somewhat useful is a pairs plot:
+
+```{r}
+pairs(x, col=rainbow(nrow(x)), pch=16)
+```
+Another plot is the heatmap, we can use **pheatmap** package and install it with 
+`install.packages("pheatmap")`:
+
+```{r}
+library(pheatmap)
+
+pheatmap(x)
+```
+## PCA to the rescue:
+
+The main function in "base R" for PCA is called `prcomp()`
+
+For this function we will want to take the transpose of our data so we analyze the foods.
+
+```{r}
+t(x)
+```
+```{r}
+pca <- prcomp(t(x))
+```
+
+We can see how well or PCs are doing:
+```{r}
+summary(pca)
+```
+```{r}
+library(ggplot2)
+```
+Let's make our main PC plot results figure:
+
+```{r}
+ggplot(pca$x) +
+  aes(PC1, PC2) +
+  geom_point(col=c("orange", "red","blue", "darkgreen"))
+```
+Finally, let's plot the "variable loadings" i.e. how the original variables contribute to the PC1.
+
+**side note**: how each variable contributes to the new axis.
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC1, row.names(pca$rotation))+
+  geom_col()
+```
+
