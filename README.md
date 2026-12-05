@@ -20,4 +20,4 @@ My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Di
 - Class 14: [GitHub]()
 - Class 15: [Unix](class15/class15)
 - Class 17: [Sequencing Data in the Cloud](class17/class17)
-- Class 19: [Mini-Project: Pertussis]()
+- Class 19: [Mini-Project: Pertussis](class19/class19)
