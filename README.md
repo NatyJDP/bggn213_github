@@ -3,7 +3,7 @@ My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Di
 
 ## Contents
 *Getting started with R*
-- Class 4: [Basic R]()
+- Class 4: [Basic R](class04/class04)
 - Class 5: [Data viz with ggplot](class05/class05)
 - Class 6: [R function, CRAN and Bioconductor](class06/class06)
 
@@ -17,5 +17,7 @@ My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Di
 - Class 12: [Transcriptomics](class12/class12)
 
 *More fundamentals*
-- Class 14: []()
+- Class 14: [GitHub]()
 - Class 15: [Unix](class15/class15)
+- Class 17: [Sequencing Data in the Cloud](class17/class17)
+- Class 19: [Mini-Project: Pertussis]()
